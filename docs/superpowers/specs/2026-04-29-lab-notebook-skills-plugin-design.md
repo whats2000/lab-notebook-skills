@@ -226,6 +226,31 @@ nchc-marketplace/.claude-plugin/marketplace.json
                                     add lab-notebook-skills entry
 ```
 
+## Required edits to template files (must not be skipped)
+
+The repo was scaffolded from `nchc-cluster-skills`. Three template files
+still carry the old identity and **must** be rewritten as part of this
+work — not as follow-ups:
+
+- [ ] **`package.json`** — `name`, `version`, `description` match the new
+      plugin identity. The current `"name": "nchc-cluster-skills"` will
+      mislead any tooling that reads it.
+- [ ] **`README.md`** — full rewrite. The current content describes SLURM
+      partitions and GPU pricing and is unrelated to this plugin's purpose.
+      New README must include: skills table for the three current skills,
+      planned-skills roadmap, install commands updated to
+      `lab-notebook-skills@nchc-marketplace`, dev / reload instructions.
+- [ ] **`.github/workflows/sync-marketplace.yml`** (the CD workflow) — fix
+      the `jq` filter to target the plugin by name (see "Sync workflow fix"
+      above), and update every hard-coded `nchc-cluster-skills` URL / PR
+      body string to `lab-notebook-skills`. Without this, releases of this
+      plugin will overwrite `nchc-cluster-skills`'s entry in the
+      marketplace.
+
+These three are independent of the skill content and are easy to forget
+because the repo "looks fine" with the old values in place. The
+implementation plan must include them as discrete tasks.
+
 ## Open questions resolved during brainstorming
 
 - **Plugin scope:** option B — broader research hygiene, but ship only the
