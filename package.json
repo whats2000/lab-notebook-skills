@@ -1,0 +1,6 @@
+{
+  "name": "lab-notebook-skills",
+  "version": "0.1.0",
+  "description": "Claude Code skills that turn a code agent into a responsible researcher: experiment isolation, lab-notebook journaling, and (future) hypothesis registration, literature review, and data provenance.",
+  "type": "module"
+}
