@@ -46,15 +46,16 @@ Open Claude Code by running `claude` in your terminal, then:
 
 ### Local development
 
-```bash
-claude --plugin-dir /path/to/lab-notebook-skills
-```
-
-### Reload after changes
+To iterate on this plugin locally, point Claude Code's marketplace at the
+checkout instead of GitHub:
 
 ```bash
-/reload-plugins
+/plugin marketplace add /path/to/nchc-marketplace
+/plugin install lab-notebook-skills@nchc-marketplace
 ```
+
+After editing skill files, restart Claude Code (`/exit` then `claude`) to
+pick up the changes.
 
 ## Why these skills
 

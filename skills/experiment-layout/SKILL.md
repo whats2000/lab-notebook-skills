@@ -154,9 +154,15 @@ and how to record results — belong to the sibling skills.
 The rules look pedantic. They exist because every weakening creates a path to
 non-reproducible results.
 
-- **Read-only-prior rule:** A "harmless" rename of a prior experiment moves
-  the file paths reviewers / collaborators were relying on. Now the
-  `experiments/NOTES.md` references and the git history disagree.
+- **Read-only-prior rule:** Once a cell has been run and its metrics
+  recorded, the cell's source files are evidence. Editing them in place
+  breaks the link between recorded numbers and the code that produced them.
+- **Rename-breaks-references rule:** A "harmless" `mv exp03 exp04` rewrites
+  the file paths that `experiments/NOTES.md`, prior PR descriptions, log
+  files, and reviewers' bookmarks were all relying on. The recorded numbers
+  now point at a directory that no longer exists, and the git history shows
+  a rename instead of a frozen prior run. Create the new dir fresh; leave
+  the old one alone.
 
 The rigidity is the *point*. It converts "an experiment broke and I don't know
 why" into "experiment N is fine, this new experiment M+1 is the one with the

@@ -1,8 +1,10 @@
 # Experiments — Lab Notebook
 
-This file is append-only. Entries are recorded after a cell or experiment
-finishes and its metrics are committed. To correct an earlier entry,
-append a new dated entry — never edit prior text.
+Entries are recorded after a cell or experiment finishes and its metrics
+are committed. Wrong numbers found later are corrected in place against
+the actual run artifacts (strikethrough → corrected, with a date and a
+pointer to the artifact); the prior text is otherwise append-only. The
+goal is current accuracy of the journal, not strict immutability.
 
 ## Pipeline Evolution (running summary)
 
@@ -10,7 +12,7 @@ append a new dated entry — never edit prior text.
 |------------|----------------------|------------------|---------------|
 | 2026-02-04 | exp00_baseline       | val/acc 0.781    | (anchor)      |
 | 2026-02-11 | exp01_lr_sweep       | val/acc 0.793    | +0.012        |
-| 2026-02-19 | exp02_aug_strength   | val/acc 0.788    | -0.005        |
+| 2026-02-19 | exp02_aug_strength   | val/acc 0.788    | -0.005        | <!-- e02b corrected 0.790→0.791 on 2026-03-04; headline unchanged -->
 | 2026-03-02 | exp03_loss_reweight  | val/acc 0.802    | +0.014        |
 
 ---
@@ -96,7 +98,7 @@ val/acc by ~0.01 by reducing overfitting.
 | Cell  | RA mag | val/acc | val/loss | train/val gap |
 |-------|--------|---------|----------|---------------|
 | e02a  | 5      | 0.793   | 0.594    | 0.071         |
-| e02b  | 7      | 0.790   | 0.601    | 0.052         |
+| e02b  | 7      | ~~0.790~~ **0.791** | 0.601    | 0.052         |
 | e02c  | 9      | 0.788   | 0.604    | 0.041         |
 
 **Key findings.**
@@ -156,11 +158,17 @@ Cell e03c is the new anchor.
 
 ## exp02_aug_strength — correction — 2026-03-04
 
-The val/acc number reported for **e02b** (mag 7) on 2026-02-19 was
-0.790. On re-checking the result JSON during the exp03 writeup, the
-correct number is **0.791** — a typo, not a re-run. The summary table
-above has not been edited; this entry is the authoritative correction.
-The qualitative conclusion (stronger aug does not help on this dataset)
-is unchanged.
+While writing up exp03, re-checked `experiments/exp02_aug_strength/e02b/results.json`
+and found the val/acc value transcribed into the 2026-02-19 entry was
+0.790; the artifact reports **0.791**. A transcription typo, not a re-run.
+
+Fixed in place: the e02b row above now shows ~~0.790~~ **0.791** with
+the original value struck through so the trail of belief is visible. The
+Pipeline Evolution headline (0.788, from e02a — the control) was not
+affected. Qualitative conclusion (stronger aug does not help on this
+dataset) is unchanged.
+
+Source: `experiments/exp02_aug_strength/e02b/results.json` (sha
+`a3f1c8d`).
 
 ---

@@ -99,6 +99,68 @@ Allowed cache locations:
 Caches are auto-generated, not source. Add binary artifacts to `.gitignore`.
 Source code never goes under `_shared_*`.
 
+## Quick Reference
+
+What may live inside a cell directory:
+
+```
+experiments/expNN_*/eNNx/
+├── train.py              ← copy of root train.py (only if this cell modifies it)
+├── simulate.py           ← copy of root simulate.py (only if this cell modifies it)
+├── run.sbatch            ← runner script (sbatch / sh / Makefile / etc.)
+├── logs/                 ← auto-generated, gitignored
+├── checkpoints/          ← auto-generated, gitignored
+└── outputs/              ← auto-generated, gitignored
+
+experiments/expNN_*/
+└── _shared_<name>_cache/ ← optional, shared across cells of THIS experiment only
+```
+
+NOT allowed inside a cell directory:
+
+```
+eNNx/
+├── <name>.py             ✗ if <name>.py does NOT exist at the project root
+├── extra_<name>.py       ✗ invented filename, not root-canonical
+├── <name>_v2.py          ✗ ditto — modified copies keep the original name
+├── lib/                  ✗ no source-code subdirs, regardless of what's in root
+├── helpers/              ✗ ditto
+└── utils/                ✗ ditto (even if `utils/` exists at root — flatten into the copied root file)
+```
+
+The test for a source filename is: **does this exact filename exist at the
+project root (or `src/`)?** If yes, it's allowed (as a verbatim or modified
+copy). If no, it's forbidden — even if the name is conventional. So a
+cell's `utils.py` is fine *iff* the project root has `utils.py`; otherwise
+the helper goes inside the copied root file that needs it.
+
+Artifact directories are unrestricted — name them whatever the project uses.
+
+## Decision Flow
+
+```
+Need a function from the root pipeline in this cell?
+        │
+        ▼
+Use it unmodified?
+        │
+        ├── yes ──▶ Import it: `from <root_module> import <fn>`
+        │
+        └── no, need to modify it
+                  │
+                  ▼
+            Copy the ENTIRE root file into the cell.
+            Edit the copy. The cell's local copy shadows
+            root for this cell.
+                  │
+                  ▼
+            Other cells need the same change?
+                  │
+                  └── yes ──▶ Each cell carries its own copy.
+                              Duplication is the point —
+                              never extract into `_lib/`.
+```
+
 ## Common Mistakes & Rationalizations
 
 | Excuse / mistake | Reality |
